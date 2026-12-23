@@ -1,0 +1,13 @@
+# Optional: run MongoDB without installing it.  Start: docker compose up -d   Stop: docker compose down
+# Data is kept in the "mongo-data" volume, and the port is exposed on this laptop only (127.0.0.1).
+services:
+  mongo:
+    image: mongo:7
+    container_name: rajesh-mongo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+volumes:
+  mongo-data:
